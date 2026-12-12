@@ -3,7 +3,6 @@ using System.Windows.Media;
 
 namespace BikeDrive
 {
-    /// <summary>Товар в виде, удобном для вывода в списке: цвета, цены, текст.</summary>
     internal class ProductView
     {
         private const decimal DiscountLimit = 15m;
@@ -64,7 +63,6 @@ namespace BikeDrive
             get { return Math.Round(Product.Price * (100 - Product.Discount) / 100, 2); }
         }
 
-        /// <summary>Старая цена показывается (перечёркнутой красной) только если цена снижена.</summary>
         public string OldPriceText
         {
             get { return Product.Discount > 0 ? Product.Price.ToString("N2") + " " : string.Empty; }
@@ -90,7 +88,6 @@ namespace BikeDrive
             get { return ImageHelper.Load(Product.Photo); }
         }
 
-        /// <summary>Фон строки: нет на складе — приоритетнее, затем большая скидка.</summary>
         public Brush RowBackground
         {
             get
@@ -109,13 +106,11 @@ namespace BikeDrive
             }
         }
 
-        /// <summary>Цвет остального текста (на тёмном фоне — светлый, чтобы текст читался).</summary>
         public Brush TextBrush
         {
             get { return Product.Quantity > 0 && Product.Discount > DiscountLimit ? LightTextBrush : DarkTextBrush; }
         }
 
-        /// <summary>Строка для поиска по всем текстовым полям.</summary>
         public string SearchText
         {
             get
